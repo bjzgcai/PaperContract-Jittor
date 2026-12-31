@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.npy binary
+*.pdf binary
+*.png binary
+assets/f5_vocab.txt -text -diff

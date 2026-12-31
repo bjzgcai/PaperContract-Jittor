@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")" && pwd)"
+py="$root/.venv/bin/python"
+[[ -x "$py" ]] || { echo 'Run bash scripts/install.sh first.' >&2; exit 1; }
+export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
+if [[ -z ${python_config_path:-} ]]; then
+  python_config_path=$("$py" -c 'import sys;print(sys.base_prefix+"/bin/python3.10-config")')
+  [[ -x "$python_config_path" ]] || python_config_path=$(command -v python3.10-config)
+  export python_config_path
+fi
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
+export use_parallel_op_compiler="${use_parallel_op_compiler:-0}"
+export TMPDIR="$root/.tmp"
+mkdir -p "$TMPDIR"
+case "${JITTOR_DEVICE:-cpu}" in
+  cpu) export nvcc_path="" ;;
+  cuda)
+    if [[ -z ${nvcc_path:-} ]]; then unset nvcc_path; fi
+    export cache_name="${cache_name:-papercontract_gpu}"
+    cuda="${CUDA_HOME:-$(dirname "$(dirname "$(command -v nvcc)")")}"
+    export LD_LIBRARY_PATH="$root/.venv/lib/python3.10/site-packages/nvidia/cudnn/lib:$cuda/compat:$cuda/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    ;;
+  *) echo "Invalid JITTOR_DEVICE" >&2; exit 2 ;;
+esac
+if [[ -n "${JT_AUDIT:-}" ]]; then exec "$py" -u "$root/jt_checked.py" "$@"; fi
+exec "$py" "$@"

@@ -1,0 +1,49 @@
+# Credentials and environment
+.env
+.env.*
+!.env.example
+.venv*/
+venv/
+*.pem
+*.key
+*.p12
+.netrc
+# Generated files
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.cache/
+.tmp/
+.pytest_cache/
+.ruff_cache/
+.build-logs/
+*.log
+build/
+dist/
+# Inputs, outputs and model stores
+/inputs/
+/results/
+/outputs/
+/weights/
+/pretrained_models/
+/ditto-talkinghead/checkpoints/
+/ditto-talkinghead/.tmp*/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.npz
+*.bin
+*.npy
+!ditto-talkinghead/checks/*.npy
+# Editors
+.idea/
+.vscode/
+.DS_Store

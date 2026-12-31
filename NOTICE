@@ -1,0 +1,13 @@
+PaperContract-Jittor
+
+Derived from PaperContract by Jingqi Wu and coauthors.
+https://github.com/bjzgcai/PaperContract
+
+Includes adapted Ditto sources under ditto-talkinghead/.
+https://github.com/antgroup/ditto-talkinghead
+The upstream license is preserved in ditto-talkinghead/LICENSE.
+
+Changes include the Jittor inference implementations, original checkpoint
+readers, CUDA execution, runtime auditing, rendering and packaging scripts.
+The F5-TTS vocabulary is included as assets/f5_vocab.txt for tokenization.
+Model checkpoints are obtained separately and retain their own terms.

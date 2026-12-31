@@ -1,0 +1,8 @@
+{
+  "edits": [
+    {
+      "page": 3,
+      "narration": "Traditional docking searches for possible poses and scores each one. Diffusion models learn to generate poses. Can we combine the strengths of co-folding models with the structure of the unbound protein?"
+    }
+  ]
+}

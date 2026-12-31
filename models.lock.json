@@ -1,0 +1,353 @@
+[
+  {
+    "path": "weights/vocab.txt",
+    "repo": "local",
+    "remote": "assets/f5_vocab.txt",
+    "revision": "main",
+    "optional": false,
+    "sha256": "4e173934be56219eb38759fa8d4c48132d5a34454f0c44abce409bcf6a07ec46",
+    "size": 11255
+  },
+  {
+    "path": "weights/layout/config.json",
+    "repo": "docling-project/docling-layout-heron",
+    "remote": "config.json",
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "optional": false,
+    "sha256": "fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d",
+    "size": 3268
+  },
+  {
+    "path": "weights/layout/model.safetensors",
+    "repo": "docling-project/docling-layout-heron",
+    "remote": "model.safetensors",
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "optional": false,
+    "sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c",
+    "size": 171658996
+  },
+  {
+    "path": "weights/f5/model_1250000.safetensors",
+    "repo": "SWivid/F5-TTS",
+    "remote": "F5TTS_v1_Base/model_1250000.safetensors",
+    "revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+    "optional": false,
+    "sha256": "670900fd14e6c458b95da6e9ed317cdb20dbaf7a1c02ac06a05475a9d32b6a38",
+    "size": 1348435761
+  },
+  {
+    "path": "weights/vocos/pytorch_model.bin",
+    "repo": "charactr/vocos-mel-24khz",
+    "remote": "pytorch_model.bin",
+    "revision": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
+    "optional": false,
+    "sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a",
+    "size": 54365991
+  },
+  {
+    "path": "weights/embedding_model.ckpt",
+    "repo": "speechbrain/spkrec-ecapa-voxceleb",
+    "remote": "embedding_model.ckpt",
+    "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+    "optional": true,
+    "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+    "size": 83316686
+  },
+  {
+    "path": "weights/wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+    "repo": "https://download.pytorch.org/torchaudio/models/",
+    "remote": "wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "488fd4f16de84438ffc945334278c1b9fb9b7159a806c1080b16111a958c945d",
+    "size": 377664473
+  },
+  {
+    "path": "weights/asr2/config.json",
+    "repo": "Systran/faster-whisper-large-v2",
+    "remote": "config.json",
+    "revision": "f0fe81560cb8b68660e564f55dd99207059c092e",
+    "optional": false,
+    "sha256": "d86b7a7664a12559d644aa210a32ce9a7e03913e794b7ea4fb7182de69e273a7",
+    "size": 2796
+  },
+  {
+    "path": "weights/asr2/tokenizer.json",
+    "repo": "Systran/faster-whisper-large-v2",
+    "remote": "tokenizer.json",
+    "revision": "f0fe81560cb8b68660e564f55dd99207059c092e",
+    "optional": false,
+    "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "size": 2203239
+  },
+  {
+    "path": "weights/asr2/model.bin",
+    "repo": "Systran/faster-whisper-large-v2",
+    "remote": "model.bin",
+    "revision": "f0fe81560cb8b68660e564f55dd99207059c092e",
+    "optional": false,
+    "sha256": "bf2a9746382e1aa7ffff6b3a0d137ed9edbd9670c3b87e5d35f5e85e70d0333a",
+    "size": 3086912962
+  },
+  {
+    "path": "weights/asr3/config.json",
+    "repo": "Systran/faster-whisper-large-v3",
+    "remote": "config.json",
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "optional": false,
+    "sha256": "a9306624f5ec14270a014b647e5c316b6e03a662c369758d1b90697a7b0655b9",
+    "size": 2394
+  },
+  {
+    "path": "weights/asr3/tokenizer.json",
+    "repo": "Systran/faster-whisper-large-v3",
+    "remote": "tokenizer.json",
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "optional": false,
+    "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca",
+    "size": 2480617
+  },
+  {
+    "path": "weights/asr3/model.bin",
+    "repo": "Systran/faster-whisper-large-v3",
+    "remote": "model.bin",
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "optional": false,
+    "sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+    "size": 3087284237
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_cfg/v0.4_hubert_cfg_pytorch.pkl",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_cfg/v0.4_hubert_cfg_pytorch.pkl",
+    "revision": "main",
+    "optional": false,
+    "sha256": "8e4c9ecb8dbb5aa4d22cb3f9b2c6ceabc62499b04af5fe074826d5b1044c4146",
+    "size": 31002
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/models/appearance_extractor.pth",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/models/appearance_extractor.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "5279bb8654293dbdf327030b397f107237dd9212fb11dd75b83dfb635211ceb5",
+    "size": 3387959
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/models/decoder.pth",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/models/decoder.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "4780afc7909a9f84e24c01d73b31a555ef651521a1fe3b2429bd04534d992aee",
+    "size": 221813590
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/models/lmdm_v0.4_hubert.pth",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/models/lmdm_v0.4_hubert.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "40ef5aa80b76e9fc45a0f606cdd507bbeb09d3d078b016ac61fc47e369be8c94",
+    "size": 191247715
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/models/motion_extractor.pth",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/models/motion_extractor.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "251e6a94ad667a1d0c69526d292677165110ef7f0cf0f6d199f0e414e8aa0ca5",
+    "size": 112545506
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/models/stitch_network.pth",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/models/stitch_network.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "3652d5a3f95099141a56986aaddec92fadf0a73c87a20fac9a2c07c32b28b611",
+    "size": 2393098
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/models/warp_network.pth",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/models/warp_network.pth",
+    "revision": "main",
+    "optional": false,
+    "sha256": "2f61a6f265fe344f14132364859a78bdbbc2068577170693da57fb96d636e282",
+    "size": 182180086
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/2d106det.onnx",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/aux_models/2d106det.onnx",
+    "revision": "main",
+    "optional": false,
+    "sha256": "f001b856447c413801ef5c42091ed0cd516fcd21f2d6b79635b1e733a7109dbf",
+    "size": 5030888
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/blaze_face.onnx",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_onnx/blaze_face.onnx",
+    "revision": "main",
+    "optional": false,
+    "sha256": "9b217128f6b66f7e11dc3673c22be250d72f68f507430817d0754ef1451eb609",
+    "size": 418456
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/det_10g.onnx",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/aux_models/det_10g.onnx",
+    "revision": "main",
+    "optional": false,
+    "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "size": 16923827
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/face_mesh.onnx",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_onnx/face_mesh.onnx",
+    "revision": "main",
+    "optional": false,
+    "sha256": "bbbb49fac007b7cde79b478c680d171969f23f53ae6cdaf6a3b4264fa18c8479",
+    "size": 4958394
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/hubert_streaming_fix_kv.onnx",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/aux_models/hubert_streaming_fix_kv.onnx",
+    "revision": "main",
+    "optional": false,
+    "sha256": "04cd6c7c388aaf99cdea8d4599cefede9930e60d6051abd5a33c791aeb931697",
+    "size": 1460740880
+  },
+  {
+    "path": "ditto-talkinghead/checkpoints/ditto_pytorch/aux_models/landmark203.onnx",
+    "repo": "digital-avatar/ditto-talkinghead",
+    "remote": "ditto_pytorch/aux_models/landmark203.onnx",
+    "revision": "main",
+    "optional": false,
+    "sha256": "31d22a5041326c31f19b78886939a634a5aedcaa5ab8b9b951a1167595d147db",
+    "size": 114666491
+  },
+  {
+    "path": "weights/tars/tokenizer.json",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "tokenizer.json",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+    "size": 11421896
+  },
+  {
+    "path": "weights/tars/model-00001-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00001-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "791690d15fbd7cb35c5024562a333b6962b4f399e8e00c1d039d516744fd8a9c",
+    "size": 4952311608
+  },
+  {
+    "path": "weights/tars/model-00002-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00002-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "63fdb5528959e72f74516d7e4a5e66337e129428ad49ed82acef03ef648991ca",
+    "size": 4984124272
+  },
+  {
+    "path": "weights/tars/model-00003-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00003-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "8cd4f439df9219991790e0bd557176445165bfcdcae6b98acd4b2a4e70b4adfb",
+    "size": 4932743936
+  },
+  {
+    "path": "weights/tars/model-00004-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00004-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "8cd5267eecb26fd6c77a88cf76a52805b887f2c571c424eb244b97464d3071f2",
+    "size": 4998852296
+  },
+  {
+    "path": "weights/tars/model-00005-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00005-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "68774baed4c0324a411f21b30d3a9e69959f0ac0713eef456dbaaa798d0076d0",
+    "size": 4984124336
+  },
+  {
+    "path": "weights/tars/model-00006-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00006-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "4fce8e78b8af34aa378ab2e6b627711a2527a4de66256d81d444b5e95b956c05",
+    "size": 4932743992
+  },
+  {
+    "path": "weights/tars/model-00007-of-00007.safetensors",
+    "repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+    "remote": "model-00007-of-00007.safetensors",
+    "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+    "optional": false,
+    "sha256": "7b9c3b8638e8cab6cacf3315f2326816ceef2afc0706647d71be37494b462d9c",
+    "size": 3383846800
+  },
+  {
+    "path": "weights/qwen/tokenizer.json",
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "remote": "tokenizer.json",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "optional": true,
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "size": 7031645
+  },
+  {
+    "path": "weights/qwen/model-00001-of-00004.safetensors",
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "remote": "model-00001-of-00004.safetensors",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "optional": true,
+    "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "size": 3945441440
+  },
+  {
+    "path": "weights/qwen/model-00002-of-00004.safetensors",
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "remote": "model-00002-of-00004.safetensors",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "optional": true,
+    "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "size": 3864726352
+  },
+  {
+    "path": "weights/qwen/model-00003-of-00004.safetensors",
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "remote": "model-00003-of-00004.safetensors",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "optional": true,
+    "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "size": 3864726424
+  },
+  {
+    "path": "weights/qwen/model-00004-of-00004.safetensors",
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "remote": "model-00004-of-00004.safetensors",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "optional": true,
+    "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "size": 3556377672
+  }
+]
