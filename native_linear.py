@@ -1,4 +1,4 @@
-"""Read unquantized language tensors, staging individual layers for small GPUs."""
+"""Read official language tensors, staging individual layers for small GPUs."""
 
 from pathlib import Path
 import os

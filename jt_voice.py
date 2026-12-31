@@ -20,7 +20,7 @@ class Voice(Net):
         self.vocab = {
             c: i + 1 for i, c in enumerate(Path("weights/vocab.txt").read_text().splitlines())
         }
-        vocos = load_weights("weights/vocos/pytorch_model.bin", "weights/vocos.npz")
+        vocos = load_weights("weights/vocos/pytorch_model.bin")
         self.w.update({k: jt.array(v) for k, v in vocos.items()})
         self.fb = vocos["feature_extractor.mel_spec.mel_scale.fb"]
 

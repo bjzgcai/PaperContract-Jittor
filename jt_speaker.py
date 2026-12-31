@@ -5,9 +5,7 @@ import librosa
 
 class Speaker(Net):
     def __init__(self):
-        super().__init__(
-            load_weights("weights/embedding_model.ckpt", "weights/speaker.npz").items()
-        )
+        super().__init__(load_weights("weights/embedding_model.ckpt").items())
 
     def bn(self, x, p):
         return (x - self.w[p + ".running_mean"]) / (

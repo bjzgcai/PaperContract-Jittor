@@ -31,8 +31,6 @@ sys.meta_path.insert(0, Guard())
 strict = os.getenv("JT_STRICT_ORIGINAL") == "1"
 opened = set()
 if strict:
-    if os.getenv("JT_REQUIRE_ORIGINAL") != "1" or os.getenv("JT_LM_PRECISION") != "original":
-        raise RuntimeError("Original checkpoints required")
     project = Path(__file__).resolve().parent
     revision = "JT_REVISION_PAGES" in os.environ
     cache = None
@@ -108,8 +106,8 @@ record = dict(
     torch_installed=False,
 )
 record.update(
-    lm_precision=os.getenv("JT_LM_PRECISION", "original"),
-    require_original=os.getenv("JT_REQUIRE_ORIGINAL") == "1",
+    lm_precision="original",
+    require_original=True,
 )
 if strict:
     record.update(

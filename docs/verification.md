@@ -8,7 +8,7 @@ REUSE_API=inputs/generated GPU_LIST=0 RESULT_DIR=results/verified \
 bash scripts/verify_pipeline.sh
 ```
 
-This invokes `run.sh` for all six stages with the default F5 and Ditto configuration. It requires original weights, disables the legacy NPZ fallback and TF32, and streams the language layers. It rejects cross-run result reads and unexpected files in the supplied API cache through Python audit hooks. The hooks check participating Python processes, not arbitrary native code.
+This invokes `run.sh` for all six stages with the default F5 and Ditto configuration. It requires original weights, disables TF32, and streams the language layers. It rejects cross-run result reads and unexpected files in the supplied API cache through Python audit hooks. The hooks check participating Python processes, not arbitrary native code.
 
 | Record | What to check |
 | --- | --- |

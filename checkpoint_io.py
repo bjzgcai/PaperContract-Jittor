@@ -77,15 +77,10 @@ def normalized(state):
     return weights
 
 
-def load_weights(path, legacy=None):
+def load_weights(path):
     path = Path(path)
-    if not path.exists() and legacy and Path(legacy).is_file():
-        import os
-
-        if os.getenv("JT_REQUIRE_ORIGINAL") != "1":
-            print("Legacy NPZ:", legacy, flush=True)
-            with np.load(legacy, allow_pickle=False) as archive:
-                return dict(archive)
+    if not path.is_file():
+        raise FileNotFoundError(path)
     print("Original checkpoint:", path, flush=True)
     state = read_state(path)
     if path.name == "lmdm_v0.4_hubert.pth":

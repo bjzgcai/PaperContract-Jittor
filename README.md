@@ -107,7 +107,7 @@ Set `TEXT_MODEL` and `IMAGE_MODEL` to model IDs supported by your provider. Text
 
 - `STAGES="0 1"` runs just the first two stages. Later stages need their input artifacts in the same result directory.
 - `GPU_LIST=0,1` uses the first GPU for the early stages and assigns portrait clips across both devices.
-- `JT_LM_PRECISION=original` and `JT_REQUIRE_ORIGINAL=1` are the wrapper defaults. UI-TARS uses FP32. Whisper reads the Systran FP16 release and computes in FP32.
+- Only original model files are supported. Missing checkpoints stop the run. UI-TARS uses FP32. Whisper reads the Systran FP16 release and computes in FP32.
 - `JT_STREAM_WEIGHTS=1` stages language weights from host RAM one layer at a time. Allow enough host RAM for the full model. Set it to `0` only when the GPU can hold the language layers and intermediate tensors.
 - Add `--resume` only for interrupted runs with identical inputs, model files, and settings. Existing outputs can otherwise be stale.
 - See [Localized revision](docs/revision.md) to edit selected pages of an existing Jittor result. Use `bash t3_revise.sh --help` or `./jittor-python video_gen.py --help` for command options.

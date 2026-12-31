@@ -6,9 +6,9 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   cat <<'HELP'
 Usage: bash run.sh [video_gen.py options]
 Environment: PYTHON_BIN, PAPER_PDF, RESULT_DIR, REF_AUDIO, REF_IMG, GPU_LIST,
-             JT_LM_PRECISION (original or int8), JT_STREAM_WEIGHTS (1 or 0),
+             JT_STREAM_WEIGHTS (1 or 0),
              STAGES, REUSE_API, OPENAI_API_KEY, OPENAI_BASE_URL (optional), DITTO_ROOT,
-             DITTO_PYTHON, JT_REQUIRE_ORIGINAL (default 1).
+             DITTO_PYTHON.
 Default stages: 0 1 2 3 4 5. For contract and slides: STAGES="0 1" bash run.sh
 Extra command-line options override wrapper defaults. See README.md.
 HELP
@@ -17,9 +17,7 @@ fi
 cd "$ROOT"
 PYTHON_BIN="${PYTHON_BIN:-$ROOT/jittor-python}"
 export JITTOR_DEVICE="${JITTOR_DEVICE:-cuda}"
-export JT_LM_PRECISION="${JT_LM_PRECISION:-original}"
 export JT_STREAM_WEIGHTS="${JT_STREAM_WEIGHTS:-1}"
-export JT_REQUIRE_ORIGINAL="${JT_REQUIRE_ORIGINAL:-1}"
 if [[ -n ${JT_AUDIT:-} ]]; then
   export JT_AUDIT="$(realpath -m "$JT_AUDIT")"
   export RESULT_DIR="$(realpath -m "${RESULT_DIR:-$ROOT/results/papercontract/video}")"

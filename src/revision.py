@@ -222,8 +222,6 @@ def revise(source, target, new, settings, images=None, client=None, request=None
         RESULT_DIR=str(target),
         JT_AUDIT=str(target / "runtime.jsonl"),
         JT_STRICT_ORIGINAL="1",
-        JT_REQUIRE_ORIGINAL="1",
-        JT_LM_PRECISION="original",
         JT_STREAM_WEIGHTS="1",
         NVIDIA_TF32_OVERRIDE="0",
         JITTOR_DEVICE="cuda",

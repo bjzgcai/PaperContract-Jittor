@@ -3,7 +3,7 @@ from checkpoint_io import load_weights
 
 
 def read_weights(path):
-    return load_weights(path, str(path) + ".npz")
+    return load_weights(path)
 
 
 def restore(model, weights):

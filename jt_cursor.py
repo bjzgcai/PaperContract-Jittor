@@ -10,50 +10,21 @@ from tokenizers import Tokenizer
 class Cursor:
     def __init__(self, model="tars"):
         self.t = Tokenizer.from_file(f"weights/{model}/tokenizer.json")
-        self.base = Path("weights") / (model + "8")
-        mode = os.getenv("JT_LM_PRECISION", "original")
-        if mode not in ("original", "int8"):
-            raise ValueError("JT_LM_PRECISION must be original or int8")
-        self.original = mode == "original"
-        if self.original:
-            from native_linear import Original
+        from native_linear import Original
 
-            self.w = Original(model)
-            self.emb = self.w.tensors["model.embed_tokens.weight"]
-        else:
-            if not self.base.is_dir():
-                raise FileNotFoundError("Run ./jittor-python quantize.py " + model)
-            self.w = {}
-            for f in sorted(self.base.glob("model.layers.*.npy")):
-                self.w[f.name[:-4]] = jt.array(np.load(f)).sync()
-            self.w["model.norm.weight"] = jt.array(self.read("model.norm.weight"))
-            self.emb = self.read("model.embed_tokens.weight")
-            self.scale = self.read("model.embed_tokens.weight.scale")
+        self.w = Original(model)
+        self.emb = self.w.tensors["model.embed_tokens.weight"]
         if model != "tars":
             return
         self.allowed = "0123456789,)"
         idx = [self.t.token_to_id(c) for c in self.allowed]
-        if self.original:
-            self.head = jt.array(self.w.tensors["lm_head.weight"][idx].astype("f"))
-        else:
-            self.head = jt.array(
-                self.read("lm_head.weight")[idx] * self.read("lm_head.weight.scale")[idx]
-            )
-
-    def read(self, k):
-        return np.asarray(np.load(self.base / (k + ".npy"), mmap_mode="r"))
+        self.head = jt.array(self.w.tensors["lm_head.weight"][idx].astype("f"))
 
     def embed(self, ids):
-        if self.original:
-            return jt.array(self.emb[ids].astype("f"))
-        return jt.array(self.emb[ids] * self.scale[ids])
+        return jt.array(self.emb[ids].astype("f"))
 
     def lin(self, x, p):
-        w = self.w[p + ".weight"]
-        if self.original:
-            return nn.linear(x, w, self.w.get(p + ".bias", None))
-        h = nn.linear(x.float16(), (w.float() * self.w[p + ".weight.scale"]).float16()).float()
-        return h + self.w.get(p + ".bias", 0)
+        return nn.linear(x, self.w[p + ".weight"], self.w.get(p + ".bias", None))
 
     def step(self, x, pos, cache):
         n = x.shape[0]

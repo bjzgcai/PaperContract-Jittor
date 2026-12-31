@@ -28,7 +28,7 @@ Unchanged assets are copied into the destination. The final mux copies video str
 
 ## Verification
 
-The launcher checks the model manifest and forces original precision with quantization and legacy fallback disabled. Review `revision_plan.json` for the page mapping and `revision_report.json` for file digests, preserved video packets and PCM, transcripts, model files and GPU runtime records. To repeat the audit after generation run
+The launcher checks the model manifest and uses only original model files. Review `revision_plan.json` for the page mapping and `revision_report.json` for file digests, preserved video packets and PCM, transcripts, model files and GPU runtime records. To repeat the audit after generation run
 
 ```bash
 .venv/bin/python -m src.revision_audit results/original15 results/revision_page3

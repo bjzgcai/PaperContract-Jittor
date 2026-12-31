@@ -9,11 +9,7 @@ from pathlib import Path
 
 class Aligner(Net):
     def __init__(self):
-        super().__init__(
-            load_weights(
-                "weights/wav2vec2_fairseq_base_ls960_asr_ls960.pth", "weights/alignment.npz"
-            ).items()
-        )
+        super().__init__(load_weights("weights/wav2vec2_fairseq_base_ls960_asr_ls960.pth").items())
         p = "encoder.transformer.pos_conv_embed.conv."
         w = self.w[p + "weight_v"]
         self.w[p + "weight"] = (

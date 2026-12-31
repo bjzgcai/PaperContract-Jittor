@@ -1,4 +1,4 @@
-"""Local Qwen2.5-7B-Instruct using the Jittor GQA decoder with original or INT8 weights."""
+"""Local Qwen2.5-7B-Instruct using the Jittor GQA decoder with official weights."""
 
 from jt_cursor import Cursor
 from jt_ops import jt, nn, np
@@ -7,23 +7,13 @@ from jt_ops import jt, nn, np
 class Qwen(Cursor):
     def __init__(self):
         super().__init__("qwen")
-        if self.original:
-            self.head = self.w.tensors["lm_head.weight"]
-            return
-        self.head = jt.array(self.read("lm_head.weight")).sync()
-        self.output_scale = jt.array(self.read("lm_head.weight.scale").ravel()).sync()
+        self.head = self.w.tensors["lm_head.weight"]
 
     def logits(self, x):
-        # Keep vocabulary projection in chunks to bound temporary GPU buffers.
         chunks = []
-        if self.original:
-            for i in range(0, len(self.head), 16384):
-                w = jt.array(self.head[i : i + 16384].astype("f", copy=False))
-                chunks.append(nn.linear(x, w).sync())
-            return jt.concat(chunks, 1).numpy()[0]
-        for i in range(0, len(self.output_scale), 16384):
-            w = self.head[i : i + 16384]
-            chunks.append((nn.linear(x, w.float()) * self.output_scale[i : i + 16384]).sync())
+        for i in range(0, len(self.head), 16384):
+            w = jt.array(self.head[i : i + 16384].astype("f", copy=False))
+            chunks.append(nn.linear(x, w).sync())
         return jt.concat(chunks, 1).numpy()[0]
 
     def generate(self, user, system="You are a helpful assistant.", limit=8192):
