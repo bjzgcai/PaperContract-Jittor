@@ -23,5 +23,5 @@ case "${JITTOR_DEVICE:-cpu}" in
     ;;
   *) echo "Invalid JITTOR_DEVICE" >&2; exit 2 ;;
 esac
-if [[ -n "${JT_AUDIT:-}" ]]; then exec "$py" -u "$root/jt_checked.py" "$@"; fi
+if [[ -n "${JT_AUDIT:-}" ]]; then exec "$py" -u "$root/src/verification/jt_checked.py" "$@"; fi
 exec "$py" "$@"

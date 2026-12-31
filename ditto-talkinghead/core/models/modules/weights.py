@@ -1,5 +1,5 @@
 import numpy as np
-from checkpoint_io import load_weights
+from src.models.checkpoint_io import load_weights
 
 
 def read_weights(path):

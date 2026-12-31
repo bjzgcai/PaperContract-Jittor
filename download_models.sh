@@ -8,4 +8,4 @@ if [[ "$python_bin" == .venv/bin/python && ! -x "$python_bin" ]]; then
     *) echo 'Run bash scripts/install.sh first or set PYTHON_BIN.' >&2; exit 1 ;;
   esac
 fi
-exec "$python_bin" download_models.py "$@"
+exec "$python_bin" scripts/download_models.py "$@"

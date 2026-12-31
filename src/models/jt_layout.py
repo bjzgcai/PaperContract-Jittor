@@ -1,6 +1,6 @@
 import json
 import sys
-from jt_ops import Net, attention, jt, nn, np
+from src.models.jt_ops import Net, attention, jt, nn, np
 from safetensors import safe_open
 from pathlib import Path
 from PIL import Image

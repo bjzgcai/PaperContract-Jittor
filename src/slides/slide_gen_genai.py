@@ -10,7 +10,7 @@ import json
 from rapidfuzz import fuzz
 from time import sleep
 
-from prompt import get_slide_generation_prompt, get_evaluate_slide_prompt, get_slide_revision_prompt
+from src.slides.prompt import get_slide_generation_prompt, get_evaluate_slide_prompt, get_slide_revision_prompt
 from src.banana_util import (
     encode_image_to_base64,
     openai_judge,

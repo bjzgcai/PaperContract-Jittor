@@ -1,6 +1,6 @@
 """Transcribe new audio only, preserving verified records for unchanged pages."""
 
-from jt_asr import Whisper
+from src.models.jt_asr import Whisper
 from pathlib import Path
 from src.page_selection import selected_pages
 import json, re, difflib, sys

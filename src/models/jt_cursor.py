@@ -1,8 +1,8 @@
 from src.page_selection import selected_pages
-from jt_vision import rms, rotate
+from src.models.jt_vision import rms, rotate
 import json
 import os
-from jt_ops import jt, nn, np
+from src.models.jt_ops import jt, nn, np
 from pathlib import Path
 from tokenizers import Tokenizer
 
@@ -10,7 +10,7 @@ from tokenizers import Tokenizer
 class Cursor:
     def __init__(self, model="tars"):
         self.t = Tokenizer.from_file(f"weights/{model}/tokenizer.json")
-        from native_linear import Original
+        from src.models.native_linear import Original
 
         self.w = Original(model)
         self.emb = self.w.tensors["model.embed_tokens.weight"]

@@ -28,5 +28,5 @@ if [[ ${1:-} != --check ]]; then
   .venv/bin/python scripts/setup_jittor.py
 fi
 .venv/bin/python -m pip check
-./jittor-python video_gen.py --help >/dev/null
+./jittor-python scripts/video_gen.py --help >/dev/null
 JITTOR_DEVICE=cuda ./jittor-python scripts/check_env.py

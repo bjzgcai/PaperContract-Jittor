@@ -2,9 +2,10 @@
 set -euo pipefail
 unset JT_REVISION_PAGES
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   cat <<'HELP'
-Usage: bash run.sh [video_gen.py options]
+Usage: bash run.sh [scripts/video_gen.py options]
 Environment: PYTHON_BIN, PAPER_PDF, RESULT_DIR, REF_AUDIO, REF_IMG, GPU_LIST,
              JT_STREAM_WEIGHTS (1 or 0),
              STAGES, REUSE_API, OPENAI_API_KEY, OPENAI_BASE_URL (optional), DITTO_ROOT,
@@ -34,4 +35,4 @@ args=(--paper-pdf "${PAPER_PDF:-$ROOT/assets/PaperContract.pdf}"
 [[ -z "${REF_IMG:-}" ]] || args+=(--ref_img "$REF_IMG")
 [[ -z "${DITTO_PYTHON:-}" ]] || args+=(--ditto_python "$DITTO_PYTHON")
 [[ -z "${REUSE_API:-}" ]] || args+=(--reuse-api "$REUSE_API")
-exec "$PYTHON_BIN" video_gen.py "${args[@]}" "$@"
+exec "$PYTHON_BIN" scripts/video_gen.py "${args[@]}" "$@"

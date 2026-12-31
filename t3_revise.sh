@@ -3,9 +3,10 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export JITTOR_DEVICE=cuda
 unset JT_AUDIT JT_REVISION_PAGES
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   cat <<'HELP'
-Usage: bash t3_revise.sh PROMPT_FILE [revise_script_and_regen.py options]
+Usage: bash t3_revise.sh PROMPT_FILE [scripts/revise_script_and_regen.py options]
 Usage: bash t3_revise.sh --source DIR --target NEW_DIR --patch edits.json [--slides DIR]
 Use --script revised.json for a full contract or --revision_prompt "..." with an API key.
 Environment: PYTHON_BIN, DATA_ROOT, ITEM_GLOB, SOURCE_VARIANT, TARGET_VARIANT,
@@ -17,7 +18,7 @@ HELP
 fi
 if [[ ${1:-} == --* ]]; then
   cd "$ROOT"
-  exec "${PYTHON_BIN:-$ROOT/jittor-python}" revise_script_and_regen.py "$@"
+  exec "${PYTHON_BIN:-$ROOT/jittor-python}" scripts/revise_script_and_regen.py "$@"
 fi
 PROMPT_FILE="${1:-${PROMPT_FILE:-}}"
 if [[ -z "$PROMPT_FILE" || ! -f "$PROMPT_FILE" ]]; then
@@ -27,7 +28,7 @@ fi
 PROMPT_FILE="$(cd -- "$(dirname -- "$PROMPT_FILE")" && pwd)/$(basename -- "$PROMPT_FILE")"
 if [[ $# -gt 0 ]]; then shift; fi
 cd "$ROOT"
-exec "${PYTHON_BIN:-$ROOT/jittor-python}" revise_script_and_regen.py \
+exec "${PYTHON_BIN:-$ROOT/jittor-python}" scripts/revise_script_and_regen.py \
   --data_root "${DATA_ROOT:-$ROOT/results}" \
   --item_glob "${ITEM_GLOB:-papercontract}" \
   --source_variant "${SOURCE_VARIANT:-video}" \

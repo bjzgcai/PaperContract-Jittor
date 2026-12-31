@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 import numpy as np
 
-from checkpoint_io import load_weights
+from src.models.checkpoint_io import load_weights
 
 
 class OriginalWeightsTest(unittest.TestCase):

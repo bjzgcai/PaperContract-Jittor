@@ -17,8 +17,9 @@ from src.save_code import save_dependencies_files
 from src.script_gen_wjq import script_gen
 from src.pdf2md import pdf_to_markdown
 
+PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_TTS_LEXICON_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
+    PROJECT,
     "assets",
     "tts_pronunciation_lexicon.json",
 )
@@ -126,14 +127,14 @@ def _build_script_client(args):
 def resolve_f5_ref_text(ref_audio, ref_text, **kwargs):
     if ref_text:
         return ref_text, 0.0
-    from jt_asr import Whisper
+    from src.models.jt_asr import Whisper
 
     start = time.time()
     return Whisper().transcribe(ref_audio), time.time() - start
 
 
 def _get_f5_tts_model():
-    from jt_voice import Voice
+    from src.models.jt_voice import Voice
 
     start = time.time()
     return Voice(), time.time() - start
@@ -306,7 +307,7 @@ def parse_args():
         "--ditto_python",
         type=str,
         default=os.environ.get("DITTO_PYTHON")
-        or os.path.join(os.path.dirname(os.path.abspath(__file__)), "jittor-python"),
+        or os.path.join(PROJECT, "jittor-python"),
         help="Optional Python executable used to run Ditto. Defaults to the isolated jittor-python launcher.",
     )
 
@@ -544,9 +545,9 @@ if __name__ == "__main__":
 
     if 1 in args.stages:
         if args.slide_backend == "ppt":
-            from src.draw_ppt import generate_ppt_assets as generate_ppt_via_ppt
+            from src.slides.draw_ppt import generate_ppt_assets as generate_ppt_via_ppt
         else:
-            from slide_gen_genai import generate_ppt as generate_ppt_genai
+            from src.slides.slide_gen_genai import generate_ppt as generate_ppt_genai
 
         print("========== Generate slides ==========")
         start_time = time.time()
@@ -583,7 +584,7 @@ if __name__ == "__main__":
         )
         print("Generate slides took", duration, "seconds")
 
-    launcher = str(Path(__file__).resolve().with_name("jittor-python"))
+    launcher = str(PROJECT / "jittor-python")
 
     def run(script, *argv):
         subprocess.run([launcher, "-u", script, *map(str, argv)], check=True)
@@ -603,16 +604,16 @@ if __name__ == "__main__":
         if args.ref_text:
             (root / "reference.txt").write_text(args.ref_text)
         elif not args.resume or not (root / "reference.txt").exists():
-            run("jt_asr.py")
+            run("src/models/jt_asr.py")
         if args.model_type == "f5":
             if not args.resume and any((root / "speech").glob("*.wav")):
                 raise FileExistsError(
                     "Use a fresh result directory or --resume for identical inputs"
                 )
-            run("jt_voice.py")
+            run("src/models/jt_voice.py")
         else:
             run(
-                "innovative_tts_gen.py",
+                "src/models/innovative_tts_gen.py",
                 "--script_path",
                 script_path,
                 "--speech_save_dir",
@@ -625,8 +626,8 @@ if __name__ == "__main__":
                 "s2pro" if args.model_type == "s2pro" else "auto",
             )
     if 3 in args.stages:
-        run("jt_alignment.py")
-        run("jt_verify_audio.py", root)
+        run("src/models/jt_alignment.py")
+        run("src/models/jt_verify_audio.py", root)
     if 4 in args.stages:
         from src.cursor_gen import generate
 
@@ -694,8 +695,8 @@ if __name__ == "__main__":
 
         with ThreadPoolExecutor(len(devices)) as pool:
             list(pool.map(worker, range(len(devices))))
-        run("jt_render.py", root)
+        run("src/jt_render.py", root)
         if (root / "speech_verify.json").exists():
-            run("audit_video.py", root)
+            run("src/verification/audit_video.py", root)
         shutil.copyfile(root / "final.mp4", pip_output)
     print("Completed", args.stages, root)

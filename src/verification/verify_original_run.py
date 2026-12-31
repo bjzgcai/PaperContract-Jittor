@@ -2,8 +2,8 @@
 
 from pathlib import Path
 import argparse, json
-from verify_clean_run import verify, require, digest
-from ct import readct
+from src.verification.verify_clean_run import verify, require, digest
+from src.models.ct import readct
 
 
 def audit(root, cache, log, preflight):

@@ -1,7 +1,7 @@
 import json
 import os
-from jt_ops import Net, attention, jt, nn, np
-from ct import readct
+from src.models.jt_ops import Net, attention, jt, nn, np
+from src.models.ct import readct
 from tokenizers import Tokenizer
 import librosa
 

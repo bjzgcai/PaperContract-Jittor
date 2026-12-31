@@ -1,5 +1,5 @@
-from checkpoint_io import load_weights
-from jt_ops import Net, jt, nn, np
+from src.models.checkpoint_io import load_weights
+from src.models.jt_ops import Net, jt, nn, np
 import librosa
 
 

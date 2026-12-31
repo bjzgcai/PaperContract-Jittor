@@ -1,8 +1,8 @@
 from src.page_selection import selected_pages
-from checkpoint_io import load_weights
+from src.models.checkpoint_io import load_weights
 import json
 import os
-from jt_ops import Net, attention, jt, nn, norm, np
+from src.models.jt_ops import Net, attention, jt, nn, norm, np
 from safetensors import safe_open
 import soundfile as sf
 import librosa, re

@@ -4,7 +4,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 from copy import deepcopy
 import json, os, shutil, subprocess, sys
-from verify_clean_run import digest, require
+from src.verification.verify_clean_run import digest, require
 
 PROJECT = Path(__file__).resolve().parents[1]
 ARTIFACTS = {
@@ -183,7 +183,7 @@ def revise(source, target, new, settings, images=None, client=None, request=None
     target.mkdir(parents=True)
     with (target / "preflight.log").open("w") as log:
         subprocess.run(
-            [sys.executable, "download_models.py", "--check"], check=True, cwd=PROJECT, stdout=log
+            [sys.executable, "scripts/download_models.py", "--check"], check=True, cwd=PROJECT, stdout=log
         )
     reused = prepare(source, target, old, new, mapping, changes)
     settings = dict(settings, result_dir=str(target), resume=False, reuse_api=None)
@@ -201,7 +201,7 @@ def revise(source, target, new, settings, images=None, client=None, request=None
     for i, image in replacements.items():
         shutil.copy2(image, target / ARTIFACTS["slide"].format(i))
     if need_api:
-        from slide_gen_genai import generate_ppt
+        from src.slides.slide_gen_genai import generate_ppt
 
         generate_ppt(
             str(target / "script.json"),
@@ -243,13 +243,13 @@ def revise(source, target, new, settings, images=None, client=None, request=None
         )
 
     if changes["speech"]:
-        run("jt_voice.py", changes["speech"])
-        run("jt_alignment.py", changes["alignment"])
-        run("jt_verify_audio.py", changes["speech"], target)
+        run("src/models/jt_voice.py", changes["speech"])
+        run("src/models/jt_alignment.py", changes["alignment"])
+        run("src/models/jt_verify_audio.py", changes["speech"], target)
     if changes["vision"]:
-        run("jt_vision.py", changes["vision"])
+        run("src/models/jt_vision.py", changes["vision"])
     if changes["cursor"]:
-        run("jt_cursor.py", changes["cursor"])
+        run("src/models/jt_cursor.py", changes["cursor"])
     for i in changes["head"]:
         tmp = target / "heads" / f"{i}.part.mp4"
         run(
@@ -268,8 +268,8 @@ def revise(source, target, new, settings, images=None, client=None, request=None
             check=True,
         )
         tmp.replace(target / "heads" / f"{i}.mp4")
-    run("jt_render.py", changes["render"], target)
-    run("audit_video.py", [], target)
+    run("src/jt_render.py", changes["render"], target)
+    run("src/verification/audit_video.py", [], target)
     from src.revision_audit import verify_revision
 
     verify_revision(source, target)

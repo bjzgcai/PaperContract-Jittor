@@ -6,7 +6,7 @@ def pdf_to_markdown(pdf_path, out_dir):
     subprocess.run(
         [
             root / "jittor-python",
-            root / "jt_layout.py",
+            root / "src/models/jt_layout.py",
             Path(pdf_path).resolve(),
             Path(out_dir).resolve(),
         ],

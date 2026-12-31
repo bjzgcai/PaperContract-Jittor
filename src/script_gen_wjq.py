@@ -175,7 +175,7 @@ def script_gen(
                 model.lower() in LOCAL_QWEN_ALIASES
                 or model.lower() == DEFAULT_SCRIPT_HF_MODEL.lower()
             ):
-                from jt_qwen import Qwen
+                from src.models.jt_qwen import Qwen
 
                 if attempt == 0:
                     decoder = Qwen()

@@ -19,4 +19,4 @@ export PYTHON_BIN="$PWD/jittor-python" DITTO_PYTHON="$PWD/jittor-python"
 unset DITTO_ROOT DITTO_SCRIPT DITTO_DATA_ROOT DITTO_CFG_PKL
 bash download_models.sh --check | tee "$RESULT_DIR/preflight.log"
 bash run.sh 2>&1 | tee "$RESULT_DIR/run.log"
-.venv/bin/python verify_original_run.py "$RESULT_DIR" "$REUSE_API" "$RESULT_DIR/run.log" "$RESULT_DIR/preflight.log"
+.venv/bin/python -m src.verification.verify_original_run "$RESULT_DIR" "$REUSE_API" "$RESULT_DIR/run.log" "$RESULT_DIR/preflight.log"

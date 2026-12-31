@@ -31,7 +31,7 @@ sys.meta_path.insert(0, Guard())
 strict = os.getenv("JT_STRICT_ORIGINAL") == "1"
 opened = set()
 if strict:
-    project = Path(__file__).resolve().parent
+    project = Path(__file__).resolve().parents[2]
     revision = "JT_REVISION_PAGES" in os.environ
     cache = None
     if not revision:

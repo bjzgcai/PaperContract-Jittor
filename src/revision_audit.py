@@ -3,7 +3,7 @@
 from pathlib import Path
 import json, subprocess
 from importlib.util import find_spec
-from verify_clean_run import require, digest
+from src.verification.verify_clean_run import require, digest
 from src.revision import read, write, ARTIFACTS, PROJECT
 
 

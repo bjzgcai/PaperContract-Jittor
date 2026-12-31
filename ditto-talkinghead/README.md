@@ -4,7 +4,7 @@ This directory adapts [Ditto](https://github.com/antgroup/ditto-talkinghead) for
 
 ```bash
 bash download_models.sh
-CUDA_VISIBLE_DEVICES=0 bash verify-jittor.sh
+CUDA_VISIBLE_DEVICES=0 bash scripts/verify-jittor.sh
 ```
 
 The first check exercises the SDK. The next checks compare six networks with fixed, synthetic-input reference tensors in `checks/`. Those arrays are numerical test fixtures. The model files come from [digital-avatar/ditto-talkinghead](https://huggingface.co/digital-avatar/ditto-talkinghead).

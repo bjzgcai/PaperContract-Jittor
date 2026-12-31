@@ -1,6 +1,6 @@
 import unittest
 
-from verify_clean_run import check_preflight
+from src.verification.verify_clean_run import check_preflight
 
 
 class PreflightTest(unittest.TestCase):

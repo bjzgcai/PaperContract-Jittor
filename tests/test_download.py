@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-import download_models as models
+from scripts import download_models as models
 
 
 class DownloadTests(unittest.TestCase):

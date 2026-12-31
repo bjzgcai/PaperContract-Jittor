@@ -3,7 +3,7 @@
 from pathlib import Path
 import os
 from safetensors import safe_open
-from jt_ops import jt
+from src.models.jt_ops import jt
 
 
 class Original:

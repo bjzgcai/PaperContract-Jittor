@@ -10,7 +10,7 @@ Turn a research paper, a reference voice, and a portrait into a narrated present
 
 This is an independent **Jittor inference port** of [PaperContract](https://github.com/bjzgcai/PaperContract). It runs local models on NVIDIA GPUs and reads the original published weights without installing PyTorch. You can bring an existing narration script and slides, or generate them with a compatible provider.
 
-[Quick start](#quick-start) · [Weights](#model-files) · [Generation](#generate-a-video) · [Verification](#verify-a-run) · [Paper](assets/PaperContract.pdf) · [Citation](#citation)
+[Quick start](#quick-start) · [Repository layout](#repository-layout) · [Weights](#model-files) · [Generation](#generate-a-video) · [Verification](#verify-a-run) · [Paper](assets/PaperContract.pdf) · [Citation](#citation)
 
 ![PaperContract architecture from the accompanying paper](assets/overview.png)
 
@@ -81,6 +81,29 @@ REUSE_API=inputs/generated RESULT_DIR=results/demo GPU_LIST=0 bash run.sh
 
 Open **`results/demo/final.mp4`**. The output directory also contains `verification.json`, `timeline.json`, the generated speech, alignments, cursor coordinates, and portrait clips. Each new paper or configuration needs a fresh result directory. To reuse the same environment settings, edit a local copy of [.env.example](.env.example) and explicitly source it with `set -a; source .env; set +a`.
 
+## Repository layout
+
+Run the commands below from the repository root. The shell launchers set up the Python import path for the project.
+
+| Task | Command |
+| --- | --- |
+| Install or check the environment | `bash scripts/install.sh` or `bash scripts/install.sh --check` |
+| Download model files | `bash download_models.sh` |
+| Generate a video | `bash run.sh` |
+| Revise selected pages | `bash t3_revise.sh --help` |
+| Verify a complete run | `bash scripts/verify_pipeline.sh` |
+| Check Ditto on the GPU | `bash scripts/verify-jittor.sh` |
+
+- [scripts/](scripts/) contains CLI entry points, installation and verification commands.
+- [src/](src/) coordinates paper parsing, narration, rendering and revision.
+- [src/models/](src/models/) contains Jittor models and original checkpoint readers.
+- [src/slides/](src/slides/) contains slide generators and their prompts.
+- [src/verification/](src/verification/) checks runtime records, model files and video outputs.
+- [ditto-talkinghead/](ditto-talkinghead/) animates the portrait.
+- [docs/](docs/), [examples/](examples/) and [tests/](tests/) contain guides, sample edits and regression tests.
+
+For Python entry points, use `./jittor-python scripts/video_gen.py --help` or `./jittor-python scripts/revise_script_and_regen.py --help`. Existing result directories keep the same layout.
+
 ## Generate a video
 
 ### Create a new script and slides
@@ -116,7 +139,7 @@ Set `TEXT_MODEL` and `IMAGE_MODEL` to model IDs supported by your provider. Text
 - Only original model files are supported. Missing checkpoints stop the run. UI-TARS uses FP32. Whisper reads the Systran FP16 release and computes in FP32.
 - `JT_STREAM_WEIGHTS=1` stages language weights from host RAM one layer at a time. Allow enough host RAM for the full model. Set it to `0` only when the GPU can hold the language layers and intermediate tensors.
 - Add `--resume` only for interrupted runs with identical inputs, model files, and settings. Existing outputs can otherwise be stale.
-- See [Localized revision](docs/revision.md) to edit selected pages of an existing Jittor result. Use `bash t3_revise.sh --help` or `./jittor-python video_gen.py --help` for command options.
+- See [Localized revision](docs/revision.md) to edit selected pages of an existing Jittor result. Use `bash t3_revise.sh --help` or `./jittor-python scripts/video_gen.py --help` for command options.
 
 ## Model files
 
@@ -125,7 +148,7 @@ Set `TEXT_MODEL` and `IMAGE_MODEL` to model IDs supported by your provider. Text
 | Components | Source and format |
 | --- | --- |
 | PDF layout | [Docling Heron](https://huggingface.co/docling-project/docling-layout-heron) · Safetensors |
-| Reference and output transcription | [Systran large-v2](https://huggingface.co/Systran/faster-whisper-large-v2) and [large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) · CTranslate2 data read by [ct.py](ct.py) |
+| Reference and output transcription | [Systran large-v2](https://huggingface.co/Systran/faster-whisper-large-v2) and [large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) · CTranslate2 data read by [ct.py](src/models/ct.py) |
 | Voice synthesis | [F5-TTS v1 Base](https://huggingface.co/SWivid/F5-TTS) and [Vocos](https://huggingface.co/charactr/vocos-mel-24khz) |
 | Word alignment | Wav2Vec2 ASR, English LS-960 · original TorchAudio checkpoint |
 | Pointer prediction | [UI-TARS 1.5 7B](https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B) · Safetensors |
@@ -148,8 +171,8 @@ The checkpoint reader supports the specified tensor layouts. The ONNX parser use
 ```bash
 bash scripts/install.sh --check
 .venv/bin/python -m unittest discover -s tests -v
-CUDA_VISIBLE_DEVICES=0 bash verify-jittor.sh
-./jittor-python audit_video.py results/demo
+CUDA_VISIBLE_DEVICES=0 bash scripts/verify-jittor.sh
+./jittor-python src/verification/audit_video.py results/demo
 ```
 
 [Verification notes](docs/verification.md) include the strict runtime audit and the measured 15-slide regression. The optional [Ditto comparison](ditto-talkinghead/README.md) has separate reference dependencies.

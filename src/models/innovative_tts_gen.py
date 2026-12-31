@@ -30,11 +30,11 @@ import numpy as np
 import soundfile as sf
 from src.external_runtime import speech_device
 
-from jt_voice import Voice as F5TTS
+from src.models.jt_voice import Voice as F5TTS
 
 warnings.filterwarnings("ignore")
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 DEFAULT_LEXICON_PATH = os.path.join(ROOT_DIR, "assets", "tts_pronunciation_lexicon.json")
 DEFAULT_SPEAKER_EMBEDDING_MODEL = "speechbrain/spkrec-ecapa-voxceleb"
 DEFAULT_HF_CACHE_HOME = os.path.expanduser("~/.cache/huggingface")
@@ -249,8 +249,8 @@ def _timing_device() -> str:
 
 
 def transcribe_reference(audio_path, lang="en", local_files_only=True, model_name="large-v2", **kw):
-    from jt_asr import Whisper
-    from jt_alignment import Aligner
+    from src.models.jt_asr import Whisper
+    from src.models.jt_alignment import Aligner
 
     text = Whisper("weights/asr3" if model_name == "large-v3" else "weights/asr2").transcribe(
         audio_path
@@ -670,7 +670,7 @@ def resample_audio_if_needed(audio: np.ndarray, src_sr: int, target_sr: int) -> 
     return stacked.astype(np.float32)
 
 
-from jt_speaker import Speaker
+from src.models.jt_speaker import Speaker
 
 
 class SpeakerSimilarityScorer(Speaker):

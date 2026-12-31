@@ -1,7 +1,7 @@
 """Local Qwen2.5-7B-Instruct using the Jittor GQA decoder with official weights."""
 
-from jt_cursor import Cursor
-from jt_ops import jt, nn, np
+from src.models.jt_cursor import Cursor
+from src.models.jt_ops import jt, nn, np
 
 
 class Qwen(Cursor):

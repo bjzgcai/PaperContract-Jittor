@@ -39,7 +39,7 @@ def verify(root, cache, log):
     expected = Counter(
         model_scripts + ["inference.py"] * n + ["jt_render.py", "audit_video.py", "video_gen.py"]
     )
-    manifest = json.loads(Path(__file__).with_name("models.lock.json").read_text())
+    manifest = json.loads((Path(__file__).resolve().parents[2] / "models.lock.json").read_text())
     paths = {item["path"] for item in manifest if not item["optional"]}
     if check_preflight(records, paths):
         expected["download_models.py"] = 1
