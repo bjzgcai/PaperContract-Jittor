@@ -159,9 +159,11 @@ CUDA_VISIBLE_DEVICES=0 bash verify-jittor.sh
 This port is based on [PaperContract](https://github.com/bjzgcai/PaperContract). Please cite the original paper when using this project for research.
 
 ```bibtex
-@misc{wu_papercontract,
-  title  = {PaperContract: Coordinated Paper-to-Video Generation and Localized Revision via a Persistent State},
-  author = {Wu, Jingqi and Li, Zheng and Li, Xiang and Cheng, Ming-Ming and Feng, Shikun and Yu, Shiqi and Huang, Qinghe}
+@inproceedings{wu2027papercontract,
+  title     = {{PaperContract}: Coordinated Paper-to-Video Generation and Localized Revision via a Persistent State},
+  author    = {Wu, Jingqi and Li, Zheng and Li, Xiang and Cheng, Ming-Ming and Feng, Shikun and Yu, Shiqi and Huang, Qinghe},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
 }
 ```
 
