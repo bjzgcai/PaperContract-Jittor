@@ -1,5 +1,11 @@
 # PaperContract-Jittor
 
+### (AAAI27) PaperContract: Coordinated Paper-to-Video Generation and Localized Revision via a Persistent State
+
+**[Jingqi Wu](https://github.com/BeJane)**, [Zheng Li](https://zhengli97.github.io/), [Xiang Li](https://scholar.google.com/citations?user=oamjJdYAAAAJ), [Ming-Ming Cheng](https://mmcheng.net/), [Shikun Feng](https://fengshikun.github.io/), [Shiqi Yu](https://faculty.sustech.edu.cn/?tagid=yusq&iscss=1&snapid=1&orderby=date&go=2&lang=en), Qinghe Huang
+
+**Repository created by Jingqi Wu**
+
 Turn a research paper, a reference voice, and a portrait into a narrated presentation video. The pipeline combines slide images, synchronized subtitles, a moving pointer, and a talking head in one MP4.
 
 This is an independent **Jittor inference port** of [PaperContract](https://github.com/bjzgcai/PaperContract). It runs local models on NVIDIA GPUs and reads the original published weights without installing PyTorch. You can bring an existing narration script and slides, or generate them with a compatible provider.
